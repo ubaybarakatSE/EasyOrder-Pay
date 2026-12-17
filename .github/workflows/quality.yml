@@ -34,7 +34,7 @@ jobs:
         run: npm run coverage
 
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: easyorder-pay-coverage
           path: coverage/lcov.info
@@ -64,7 +64,7 @@ jobs:
 
       - name: Save vulnerability report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: easyorder-pay-docker-scan
           path: trivy-results.txt
