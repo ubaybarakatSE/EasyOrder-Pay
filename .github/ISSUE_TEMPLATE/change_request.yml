@@ -1,0 +1,43 @@
+name: Change Request
+description: Request a change to the project
+title: "[CR] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Change Description
+      description: Describe the requested change.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for Change
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected Requirements or Components
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact Analysis
+      description: Consider scope, schedule and quality.
+
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decision
+      options:
+        - Pending
+        - Approved
+        - Rejected
+    validations:
+      required: true
