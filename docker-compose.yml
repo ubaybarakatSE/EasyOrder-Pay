@@ -1,0 +1,19 @@
+services:
+  easyorder-pay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: easyorder-pay:0.1.0
+    container_name: easyorder-pay
+
+    ports:
+      - "8080:8080"
+
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
