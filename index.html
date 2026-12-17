@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple QR restaurant and cafe ordering system demonstration.">
+  <title>QR Restaurant / Café Ordering System</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#menu" aria-label="QR Cafe home" data-view-link="menu">
+      <span class="brand-mark">QR</span>
+      <span>
+        <strong>QR Café</strong>
+        <small>Restaurant ordering system</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <label class="role-picker">
+        <span>Demo role</span>
+        <select id="roleSelect" aria-label="Choose demo role">
+          <option>Customer</option>
+          <option>Waiter</option>
+          <option>Chef</option>
+          <option>Manager</option>
+        </select>
+      </label>
+      <button class="button button-quiet button-small" id="resetButton" type="button">Reset demo data</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav id="mainNav" class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" type="button" data-view="menu"><span class="nav-icon">01</span> Customer menu</button>
+        <button class="nav-link" type="button" data-view="orders"><span class="nav-icon">02</span> Order management</button>
+        <button class="nav-link" type="button" data-view="kitchen"><span class="nav-icon">03</span> Kitchen screen</button>
+        <button class="nav-link" type="button" data-view="billing"><span class="nav-icon">04</span> Payments & bills</button>
+        <button class="nav-link" type="button" data-view="groupBill"><span class="nav-icon">05</span> Smart group bill</button>
+        <button class="nav-link" type="button" data-view="reports"><span class="nav-icon">06</span> Reports</button>
+        <button class="nav-link" type="button" data-view="menuAdmin"><span class="nav-icon">07</span> Menu management</button>
+        <button class="nav-link" type="button" data-view="qrCodes"><span class="nav-icon">08</span> Table QR codes</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><strong>Demo mode</strong><small>Sample data is stored in this browser.</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow" id="pageEyebrow">CUSTOMER EXPERIENCE</div>
+          <h1 id="pageTitle">Customer menu</h1>
+          <p id="pageDescription">Browse the menu and place an order for your table.</p>
+        </div>
+        <div class="table-chip" id="tableChip">TABLE <strong id="tableNumber">01</strong></div>
+      </div>
+
+      <div id="app" aria-live="polite"></div>
+      <footer class="footer-note">QR Café demonstration · No real payments or external services are connected.</footer>
+    </main>
+  </div>
+
+  <script src="src/data.js"></script>
+  <script src="src/domain.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
